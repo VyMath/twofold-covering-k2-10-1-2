@@ -1,0 +1,126 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+=== 1. STANDALONE COMPILE (lean TwofoldCovering10.lean) ===
+
+real	0m5.037s
+user	0m6.076s
+sys	0m0.287s
+Standalone exit: 0
+=== 2. LAKE BUILD (TwofoldCovering10, Challenge, Solution) ===
+info: TwofoldCovering10: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [5/13] Built Challenge (821ms)
+warning: Challenge.lean:71:8: declaration uses `sorry`
+warning: Challenge.lean:80:8: declaration uses `sorry`
+warning: Challenge.lean:89:8: declaration uses `sorry`
+warning: Challenge.lean:99:8: declaration uses `sorry`
+✔ [8/13] Built TwofoldCovering10 (6.5s)
+✔ [11/13] Built Solution (482ms)
+Build completed successfully (13 jobs).
+
+real	0m7.184s
+user	0m7.497s
+sys	0m0.627s
+=== 3. DEPS-JSON MODULE AUDIT ===
+--- TwofoldCovering10.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"}],"isModule":true}}]}
+--- Challenge.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"}],"isModule":true}}]}
+--- Solution.lean ---
+{"imports":[{"errors":[],"result":{"imports":[{"importAll":false,"isExported":true,"isMeta":false,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":true,"module":"Init"},{"importAll":false,"isExported":true,"isMeta":false,"module":"TwofoldCovering10"}],"isModule":true}}]}
+=== 4. LEANCHECKER REPLAY ===
+
+real	0m1.283s
+user	0m0.399s
+sys	0m0.554s
+=== 5. AXIOMS & TYPES ===
+TwofoldCovering10.K2_10_1_2_le_212 : ∃ C,
+  C.length = 212 ∧
+    C.Nodup ∧ ∀ (x : BitVec 10), (List.filter (fun c => decide (TwofoldCovering10.hammingDist10 x c ≤ 1)) C).length ≥ 2
+'TwofoldCovering10.K2_10_1_2_le_212' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwofoldCovering10.K2_10_1_2_le_212_fn : ∃ C,
+  C.length = 212 ∧
+    C.Nodup ∧
+      ∀ (x : Fin 10 → Bool), (List.filter (fun c => decide (TwofoldCovering10.hammingDistFn10 x c ≤ 1)) C).length ≥ 2
+'TwofoldCovering10.K2_10_1_2_le_212_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwofoldCovering10.gamma2_Q9_le_106 : ∃ S,
+  S.length = 106 ∧
+    S.Nodup ∧
+      ∀ (y : BitVec 9), ¬y ∈ S → (List.filter (fun s => decide (TwofoldCovering10.hammingDist9 y s = 1)) S).length ≥ 2
+'TwofoldCovering10.gamma2_Q9_le_106' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwofoldCovering10.twofold_covering_from_two_dominating_Q9 : ∀ (S : List (BitVec 9)),
+  S.Nodup →
+    (∀ (y : BitVec 9), ¬y ∈ S → (List.filter (fun s => decide (TwofoldCovering10.hammingDist9 y s = 1)) S).length ≥ 2) →
+      ∃ C,
+        C.length = 2 * S.length ∧
+          C.Nodup ∧
+            ∀ (x : BitVec 10), (List.filter (fun c => decide (TwofoldCovering10.hammingDist10 x c ≤ 1)) C).length ≥ 2
+'TwofoldCovering10.twofold_covering_from_two_dominating_Q9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwofoldCovering10.witnessCode_twofold_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwofoldCovering10.witnessCodeZ6_twofold_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwofoldCovering10.witnessCodeW2_twofold_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwofoldCovering10.witnessQ9_two_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== 6. LAKE COMPARATOR --paranoid (Lean default + nanoda_bin + con-ron) ===
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output": {"proc": {"stdout": "checked 2584 declarations\n", "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 2587 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 2587 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.2s (index 0.0s), check 0.1s\ncon-leche: stats: check pool: 0.193s wall, 112 workers, 2588 records, busy 6.098s (28.1%); tail 0.134s after the last start, 112 busy then, 2.367s worker-time in it (15.7%)\ncon-leche: stats: peak RSS 0.30 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["TwofoldCovering10.K2_10_1_2_le_212",
+    "TwofoldCovering10.K2_10_1_2_le_212_fn",
+    "TwofoldCovering10.gamma2_Q9_le_106",
+    "TwofoldCovering10.twofold_covering_from_two_dominating_Q9"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout": "Build completed successfully (8 jobs).\n", "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [3/5] Replayed Challenge\nwarning: Challenge.lean:71:8: declaration uses `sorry`\nwarning: Challenge.lean:80:8: declaration uses `sorry`\nwarning: Challenge.lean:89:8: declaration uses `sorry`\nwarning: Challenge.lean:99:8: declaration uses `sorry`\nBuild completed successfully (5 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}
+
+real	0m19.110s
+user	0m1.160s
+sys	0m0.143s

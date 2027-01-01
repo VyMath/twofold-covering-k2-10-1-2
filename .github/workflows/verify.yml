@@ -1,0 +1,65 @@
+name: Verify Lean 4.37.1 Proof, Independent Python Checker, and Checksums
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.37.1
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile standalone pure-Init Lean 4.37.1 proof and Lake project
+        working-directory: lean
+        run: |
+          lean --version
+          lean TwofoldCovering10.lean
+          lake build
+          lake env leanchecker Solution
+      - name: Audit forbidden tokens and standard axioms
+        working-directory: lean
+        run: |
+          lake env lean --stdin << 'LEAN' | tee /tmp/axioms.out
+          import Solution
+          #check @TwofoldCovering10.K2_10_1_2_le_212
+          #print axioms TwofoldCovering10.K2_10_1_2_le_212
+          #check @TwofoldCovering10.K2_10_1_2_le_212_fn
+          #print axioms TwofoldCovering10.K2_10_1_2_le_212_fn
+          #check @TwofoldCovering10.gamma2_Q9_le_106
+          #print axioms TwofoldCovering10.gamma2_Q9_le_106
+          #check @TwofoldCovering10.twofold_covering_from_two_dominating_Q9
+          #print axioms TwofoldCovering10.twofold_covering_from_two_dominating_Q9
+          LEAN
+          python3 - << 'PY'
+          out = open("/tmp/axioms.out", encoding="utf-8").read()
+          assert "sorryAx" not in out, f"sorryAx detected:\n{out}"
+          assert "Lean.ofReduceBool" not in out, f"native_decide axiom detected:\n{out}"
+          for thm in [
+              "TwofoldCovering10.K2_10_1_2_le_212",
+              "TwofoldCovering10.K2_10_1_2_le_212_fn",
+              "TwofoldCovering10.gamma2_Q9_le_106",
+              "TwofoldCovering10.twofold_covering_from_two_dominating_Q9",
+          ]:
+              assert f"'{thm}' depends on axioms:" in out, f"Missing axioms line for {thm}"
+          print("Lean axioms audit: PASS")
+          PY
+
+  verify-python-and-checksums:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent Python verifier (Q_10, Q_9, Lean parity, token audit)
+        run: python3 scripts/verify_twofold_212.py
+      - name: Verify SHA-256 checksums
+        run: sha256sum -c SHA256SUMS

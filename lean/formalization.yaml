@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Improved Upper Bound K_2(10, 1, 2) <= 212 for Binary Twofold Radius-1 Covering Codes and gamma_2(Q_9) <= 106"
+  description: >-
+    Self-contained pure-Init Lean 4 (v4.37.1, zero Mathlib) formalization
+    improving the 31-year-old standing upper bound K_2(10, 1, 2) <= 216
+    (Ostergard, Australas. J. Combin. 12, 1995; cited as [193, 216] in Table 1
+    of Abiad, Krotov, and Reijnders, arXiv:2612.49172v1, Dec 30, 2026) by four
+    codewords to K_2(10, 1, 2) <= 212, narrowing the open interval to
+    [193, 212]. Three pairwise Aut(Q_10)-inequivalent explicit simple binary
+    2-fold radius-1 covering codes of cardinality 212 are formally verified in
+    the Lean 4 kernel via bit-parallel 1024-bit Nat bitmask arithmetic (zero
+    sorry, zero admit, zero native_decide, standard axioms only). Projecting
+    out the free coordinate of the canonical Z_8 x Z_2-invariant witness
+    yields an explicit 106-vertex self-complementary 2-dominating set (multiple
+    covering of farthest-off points) in Q_9, formally proving gamma_2(Q_9) =
+    F(9, 1, 2) <= 106, alongside the general lifting theorem K_2(10, 1, 2) <=
+    2 * gamma_2(Q_9) and an equivalent formulation over Fin 10 -> Bool.
+    Scope limits: the formalization proves the upper bounds K_2(10, 1, 2) <=
+    212 and gamma_2(Q_9) <= 106; the exact values of K_2(10, 1, 2) in
+    [193, 212] and gamma_2(Q_9) in [97, 106] remain open. Mathematical
+    discovery, solver construction, Lean 4 formalization, verification
+    scripting, and prior-art auditing were primarily performed by AI agents
+    under human project organization and maintenance; no external human
+    mathematician peer review has been conducted.
+  authors:
+    - "Haotian Wang"
+  license: "MIT"
+  responsible_maintainers:
+    - "Haotian Wang"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.IT"
+  msc2020:
+    - "94B05"
+    - "05B40"
+    - "05C69"
+
+sources:
+  - title: "Binary Twofold Radius-1 Covering Code Upper Bound K_2(10, 1, 2) <= 212 and Q_9 2-Domination Upper Bound gamma_2(Q_9) <= 106"
+    authors:
+      - "Haotian Wang"
+    id: "https://github.com/VyMath/twofold-covering-k2-10-1-2"
+    type: "original-proof"
+    location: "https://github.com/VyMath/twofold-covering-k2-10-1-2"
+    relationship: "other"
+    note: >-
+      AI-agent-discovered size-212 binary 2-fold radius-1 covering codes in
+      Q_10 (three pairwise Aut(Q_10)-inequivalent families), derived 106-vertex
+      2-dominating set of Q_9, and pure-Init Lean 4.37.1 bit-parallel kernel
+      verification, organized and maintained by Haotian Wang (listed per
+      Leiden/Palomar human-responsibility convention). Within 12 searched
+      platforms up to 2027-01-01 UTC, K_2(10, 1, 2) <= 216 (Ostergard 1995)
+      was confirmed as the standing upper bound in Table 1 of arXiv:2612.49172v1
+      (Dec 30, 2026); absence from searched channels does not establish global
+      nonexistence of unindexed manuscripts.
+    license: "MIT"
+
+  - title: "Improved bounds for multiple covering codes via parity and spectral methods"
+    authors:
+      - "Aida Abiad"
+      - "Denis S. Krotov"
+      - "Harper Reijnders"
+    id: "arXiv:2612.49172v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.49172v1 (submitted 2026-12-30)"
+    relationship: "background"
+    note: >-
+      Table 1 raises the lower bound on K_2(10, 1, 2) from 192 (Yang 2026) to
+      193 and cites 216 (Krotov-Potapov 2021 Sec. IV-B / Ostergard 1995) as
+      the standing upper bound.
+    author_endorsement: "not-contacted"
+
+  - title: "On Multifold Packings of Radius-1 Balls in Hamming Graphs"
+    authors:
+      - "Denis S. Krotov"
+      - "Vladimir N. Potapov"
+    id: "doi:10.1109/TIT.2020.3046260"
+    type: "paper"
+    location: "IEEE Trans. Inform. Theory 67(6), 3585-3598 (2021); arXiv:1902.00023"
+    relationship: "background"
+    note: >-
+      Section IV-B tabulates 188 <= K_2(10, 1, 2) <= 216, citing Seuranen
+      (2007) for 188 and Ostergard (1995) for 216.
+    author_endorsement: "n/a"
+
+  - title: "New multiple covering codes by tabu search"
+    authors:
+      - "Patric R. J. Ostergard"
+    id: "Australas. J. Combin. 12 (1995), 145-155"
+    type: "paper"
+    location: "The Australasian Journal of Combinatorics, Vol. 12 (1995), pp. 145-155"
+    relationship: "background"
+    note: >-
+      Table I and Table II establish the previous standing upper bound
+      K_2(10, 1, 2) <= 216 via a k = 9, M = 0x100 matrix construction.
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves all four headline theorems in pure Init (zero Mathlib):
+    (1) TwofoldCovering10.K2_10_1_2_le_212 (existence of a duplicate-free
+    212-word binary 2-fold radius-1 covering code in BitVec 10);
+    (2) TwofoldCovering10.K2_10_1_2_le_212_fn (equivalent Fin 10 -> Bool
+    statement);
+    (3) TwofoldCovering10.gamma2_Q9_le_106 (existence of a duplicate-free
+    106-vertex 2-dominating set in BitVec 9);
+    (4) TwofoldCovering10.twofold_covering_from_two_dominating_Q9 (general
+    lifting inequality K_2(10, 1, 2) <= 2 * gamma_2(Q_9)).
+    Also formally verifies three pairwise Aut(Q_10)-inequivalent concrete
+    size-212 witnesses (witnessCode, witnessCodeZ6, witnessCodeW2).
+    Not formalized in Lean: lower bounds (193 <= K_2(10, 1, 2)) and pairwise
+    Aut(Q_10)-inequivalence distance-distribution computations (verified in
+    scripts/verify_twofold_212.py).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "AI coding and theorem-proving agents (exact per-lemma model logs not archived)"
+      framework: "AI-agent symmetry-orbit ILP/CP-SAT search, Lean 4 formalization, and independent auditing"
+      tool_setup: >-
+        OR-Tools CP-SAT / HiGHS for witness discovery, Lean 4 (v4.37.1, pure
+        Init without Mathlib), Lake 5.0.0, sandboxed Lake Comparator --paranoid
+        across 6 kernels (Lean default, Lean paranoid, nanoda, lean4lean,
+        con-ron, con-leche), and zero-dependency Python 3 verifier.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux and macOS build environments"
+      prompting_notes: >-
+        Mathematical witness discovery, Lean 4 formalization, verification
+        scripting, and prior-art auditing were primarily performed by AI agents.
+        Haotian Wang organized and maintained the repository and public release
+        and does not claim manual human derivation or human mathematician peer
+        review; see AUTHORS.md.
+  spend_usd: "not tracked"
+  notes: >-
+    Verified by the Lean 4.37.1 kernel (0 sorry, 0 admit, 0 native_decide,
+    standard axioms only), sandboxed 6-kernel Lake Comparator --paranoid
+    (Lean default, Lean paranoid, nanoda, lean4lean, con-ron, con-leche), and
+    an independent brute-force Python 3 verification suite. No external human
+    mathematician peer review has been performed.
+
+fidelity:
+  divergences: >-
+    None on the core combinatorial definitions. Binary vectors of length 10 are
+    formalized both as BitVec 10 (with explicit bitwise Hamming weight
+    hammingWeight10 and XOR Hamming distance hammingDist10) and equivalently
+    as Fin 10 -> Bool (with coordinate-inequality Hamming distance
+    hammingDistFn10). Simple codes are modeled as duplicate-free lists
+    (C.Nodup), so (C.filter (fun c => decide (hammingDist10 x c <= 1))).length
+    equals the exact cardinality of B_1(x) intersect C.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Independent AI-agent zero-trust audit of definitions against Abiad-Krotov-
+    Reijnders (arXiv:2612.49172v1), Krotov-Potapov (2021), and Ostergard (1995),
+    12-platform prior-art audit up to 2027-01-01 UTC, independent brute-force
+    Python verification over all 1,024 binary 10-tuples and 512 binary 9-tuples,
+    and 6-kernel sandboxed Lake Comparator --paranoid acceptance (Lean default,
+    Lean paranoid, nanoda, lean4lean, con-ron, con-leche). No external human
+    mathematician peer review has occurred.
+
+alignment:
+  namespace: "TwofoldCovering10"
+  statements:
+    - source: "Theorem 1 (RESULTS.md): K_2(10, 1, 2) <= 212 over BitVec 10"
+      lean: "TwofoldCovering10.K2_10_1_2_le_212"
+      module: "Solution"
+      status: "proved"
+      note: "Exact headline theorem compared against Challenge.lean."
+    - source: "Theorem 1' (RESULTS.md): K_2(10, 1, 2) <= 212 over Fin 10 -> Bool"
+      lean: "TwofoldCovering10.K2_10_1_2_le_212_fn"
+      module: "Solution"
+      status: "proved"
+      note: "Equivalent Fin 10 -> Bool formulation compared against Challenge.lean."
+    - source: "Theorem 2 (RESULTS.md): gamma_2(Q_9) = F(9, 1, 2) <= 106 over BitVec 9"
+      lean: "TwofoldCovering10.gamma2_Q9_le_106"
+      module: "Solution"
+      status: "proved"
+      note: "106-vertex 2-dominating set of Q_9 compared against Challenge.lean."
+    - source: "Proposition 3 (RESULTS.md): General lifting K_2(10, 1, 2) <= 2 * gamma_2(Q_9)"
+      lean: "TwofoldCovering10.twofold_covering_from_two_dominating_Q9"
+      module: "Solution"
+      status: "proved"
+      note: "General S x {0, 1} lifting theorem compared against Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 community; Patric R. J. Ostergard, Denis S. Krotov, Vladimir N.
+  Potapov, Hanyu Yang, Aida Abiad, and Harper Reijnders for establishing the
+  bounds and open table entries for multiple covering codes; Palomar and
+  Comparator maintainers (Lean kernel, NanoDa, con-ron).

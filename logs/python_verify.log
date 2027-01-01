@@ -1,0 +1,32 @@
+=== [Suite 1] Independent Brute-Force Verification of Size-212 Witnesses in Q_10 ===
+  PASS witness_212.json (Z8_flip8): size=212, distinct=212, min_cov=2, max_cov=9, deficit=0
+       coverage_histogram   = {2: 868, 3: 96, 4: 40, 7: 16, 9: 4}
+       translation_weights  = [(1, '0x100'), (9, '0x2ff'), (10, '0x3ff')]
+       distance_dist (d=1,10) = (d1=170, d10=106)
+  PASS witness_sym_212_Z6_flip6789.json (Z6_flip6789): size=212, distinct=212, min_cov=2, max_cov=9, deficit=0
+       coverage_histogram   = {2: 868, 3: 108, 4: 4, 5: 24, 6: 12, 7: 4, 9: 4}
+       translation_weights  = [(4, '0x3c0'), (7, '0x7f'), (9, '0x3bf')]
+       distance_dist (d=1,10) = (d1=172, d10=84)
+  PASS witness_sym_212_Z8_flip89.json (Z8_flip89): size=212, distinct=212, min_cov=2, max_cov=9, deficit=0
+       coverage_histogram   = {2: 868, 3: 96, 4: 40, 7: 16, 9: 4}
+       translation_weights  = [(2, '0x300'), (9, '0x1ff'), (9, '0x2ff')]
+       distance_dist (d=1,10) = (d1=192, d10=32)
+  PASS Pairwise Aut(Q_10)-inequivalence certified by distinct distance distributions:
+       Z8_flip8    : d1=170, d10=106
+       Z6_flip6789 : d1=172, d10=84
+       Z8_flip89   : d1=192, d10=32
+
+=== [Suite 2] Independent Verification of 106-Vertex 2-Dominating Set in Q_9 ===
+  PASS witness_q9_2dom_106.json: size=106, distinct=106, self_complementary=True, min_outer_neighbors=2
+       outer_neighbor_hist  = {2: 384, 4: 12, 7: 8, 9: 2}
+       8-orbit generators   = [0, 15, 19, 21, 25, 45, 119, 127] (sizes [2, 16, 16, 16, 16, 16, 8, 16])
+       S x {0, 1} == witness_212.json: True
+
+=== [Suite 3] Exact 1-to-1 Lean 4 Witness Parity & Forbidden-Token Audit ===
+  PASS lean/TwofoldCovering10.lean::witnessCode matches JSON verbatim (212 words)
+  PASS lean/TwofoldCovering10.lean::witnessQ9 matches JSON verbatim (106 words)
+  PASS lean/TwofoldCovering10.lean::witnessCodeZ6 matches JSON verbatim (212 words)
+  PASS lean/TwofoldCovering10.lean::witnessCodeW2 matches JSON verbatim (212 words)
+  PASS 0 forbidden tokens (sorry/admit/native_decide/axiom/unsafe/implemented_by)
+
+ALL SUITES PASSED in 2.236s.

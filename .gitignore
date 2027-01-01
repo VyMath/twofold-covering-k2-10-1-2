@@ -1,0 +1,8 @@
+lean/.lake/
+lean/lake-manifest.json
+__pycache__/
+*.pyc
+.DS_Store
+*.olean
+*.ilean
+*.c

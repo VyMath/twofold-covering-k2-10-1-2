@@ -1,0 +1,20 @@
+name = "TwofoldCovering10"
+version = "1.0.0"
+keywords = ["math", "combinatorics", "coding-theory", "covering-codes", "hypercube", "domination"]
+defaultTargets = ["TwofoldCovering10", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "TwofoldCovering10"
+roots = ["TwofoldCovering10"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
