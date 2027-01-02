@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "title": "Improved Upper Bound K_2(10, 1, 2) <= 212 for Binary Twofold Radius-1 Covering Codes and gamma_2(Q_9) <= 106 (Lean 4 Formal Proof)",
+  "creators": [
+    {
+      "name": "Wang, Haotian"
+    }
+  ],
+  "description": "AI-driven mathematical discovery and formal/computational verification archive. Main result: Improves 31-year upper bound K_2(10,1,2) <= 216 to 212 (-4, tightening [193, 212]) via 3 pairwise Aut(Q_10)-inequivalent families + 8-orbit self-complementary gamma_2(Q_9)=F(9,1,2)<=106 corollary in 5.04s pure-Init Lean 4.37.1. Prior art and context: Ostergard (Australas. J. Combin. 12, 1995: 216); Krotov-Potapov (IEEE TIT 2021); Abiad-Krotov-Reijnders (arXiv:2612.49172v1, 2026-12-30: [193, 216]); Yang (zenodo.22266744) & Ren (zenodo.24618269). Verification scope: Pure-Init Lean 4.37.1 bit-parallel kernel proof (6-kernel comparator accepted) + brute-force Python verifier. Limitations: Exact K_2(10,1,2) in [193, 212] remains open; MCF 2-domination corollary F(9,1,2)<=106 notes paywall caveat for two older MCF papers. Attribution: mathematical discovery, proof construction, formalization, coding, and auditing were primarily performed by AI agents organized and maintained by Haotian Wang (VyMath); no external human mathematician peer review.",
+  "keywords": [
+    "covering codes",
+    "multiple covering codes",
+    "twofold covering",
+    "hypercube",
+    "2-domination",
+    "double domination",
+    "Lean 4",
+    "formal verification",
+    "coding theory"
+  ],
+  "notes": "GitHub repository: https://github.com/VyMath/twofold-covering-k2-10-1-2. Public release history (UTC): v1.0.0 (2027-01-01T16:32:27Z). Search-scoped prior-art audit: 12-platform audit incl. arXiv LaTeX, Zenodo, Crossref, GitHub, Palomar, Hexagon (2027-01-01 UTC). Software Heritage archival queue: Accepted / pending ingestion: #2828383 (2027-01-02T07:54Z). DigiCert RFC 3161 latest release timestamp: Jan  2 08:12:00 2027 GMT (DigiCert TSA, openssl verify OK; v1.0.0 e9170a2b)."
+}
